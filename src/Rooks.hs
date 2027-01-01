@@ -53,7 +53,7 @@ canPutRook b (row, col) = canPutRookInLine (getCol col b) row
 canPutRookInLine :: Vec.Vector Piece -> Int -> Bool
 canPutRookInLine line pos = (Vec.foldr (step pos)
                                        MayPut
-                                       (Vec.zip (Vec.generate 3 (+1))  line)
+                                       (Vec.zip (Vec.generate (Vec.length line) (+1)) line)
                             ) `elem` [Ok, Put]
 
 data FoldState = MayPut | CannotPut | Put | Ok | Invalid deriving (Eq)
